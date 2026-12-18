@@ -1,0 +1,5 @@
+name: "why"
+title: "Why"
+description: "조사해서 왜 그렇게 됐는지 확신도와 함께 답한다. 사용자가 왜 이렇게 됐는지, 왜 이 코드나 결정이 있는지 물을 때 쓴다."
+category: "Work and knowledge"
+include_in_prompt: true

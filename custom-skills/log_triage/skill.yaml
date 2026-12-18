@@ -1,0 +1,5 @@
+name: "log_triage"
+title: "Log Triage"
+description: "로그와 증상부터 정리해 원인을 찾는다. 사용자가 왜 안 되는지 물을 때 쓴다."
+category: "Work and knowledge"
+include_in_prompt: true

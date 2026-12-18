@@ -1,0 +1,5 @@
+name: "code_standards"
+title: "Code Standards"
+description: "단순하고 수술적인 코드 변경 기준을 적용한다. 코드를 쓰거나 고치기 전에 쓴다."
+category: "Work and knowledge"
+include_in_prompt: true

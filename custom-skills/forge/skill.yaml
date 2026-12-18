@@ -1,0 +1,5 @@
+name: "forge"
+title: "Forge"
+description: "분석부터 검증까지 게이트를 두고 큰 작업을 진행한다. 여러 단계이거나 틀리면 비싼 작업에 쓴다."
+category: "Work and knowledge"
+include_in_prompt: true

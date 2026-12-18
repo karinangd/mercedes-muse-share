@@ -1,0 +1,5 @@
+name: "grillme"
+title: "Grillme"
+description: "열린 질문으로 요구사항을 인터뷰한다. 만들거나 고치기 전에 요구를 확정할 때 쓴다."
+category: "Work and knowledge"
+include_in_prompt: true
