@@ -1,5 +1,5 @@
 name: "code_standards"
-title: "Code Standards"
-description: "단순하고 수술적인 코드 변경 기준을 적용한다. 코드를 쓰거나 고치기 전에 쓴다."
+title: "코드 기준"
+description: "코드와 스크립트를 최소한으로 정확히 고친다. 「구현해줘」, 「코드 고쳐줘」처럼 코드를 쓰거나 고치기 직전에 쓴다."
 category: "Work and knowledge"
 include_in_prompt: true

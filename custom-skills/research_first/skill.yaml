@@ -1,0 +1,5 @@
+name: "research_first"
+title: "먼저 조사하기"
+description: "처음 해 보는 일의 전문가 방식과 흔한 실수를 출처와 함께 조사해 문서로 남기고 다시 쓴다. 「이거 조사해줘」, 새 도구나 새 분야, 돈이 드는 생성 작업을 시작할 때 쓴다."
+category: "Work and knowledge"
+include_in_prompt: true

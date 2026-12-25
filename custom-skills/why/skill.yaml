@@ -1,5 +1,5 @@
 name: "why"
-title: "Why"
-description: "조사해서 왜 그렇게 됐는지 확신도와 함께 답한다. 사용자가 왜 이렇게 됐는지, 왜 이 코드나 결정이 있는지 물을 때 쓴다."
+title: "왜 이렇게 됐는지 조사"
+description: "코드, 설정, 결정이 왜 지금 모양인지 이력에서 근거를 찾아 확신도와 함께 답한다. 「이거 왜 이렇게 만들었어」, 「언제 왜 바뀌었어」에 쓰고, 지금 나는 오류에는 log_triage를 쓴다."
 category: "Work and knowledge"
 include_in_prompt: true

@@ -1,5 +1,5 @@
 name: "grillme"
-title: "Grillme"
-description: "열린 질문으로 요구사항을 인터뷰한다. 만들거나 고치기 전에 요구를 확정할 때 쓴다."
+title: "인터뷰로 파고들기"
+description: "열린 질문을 한 번에 하나씩 던져 생각, 가정, 위험을 끌어내고 정리한다. 「인터뷰해줘」, 「내 생각 좀 정리하게 물어봐줘」, 만들기 전에 요구가 흐릴 때 쓴다."
 category: "Work and knowledge"
 include_in_prompt: true

@@ -1,5 +1,5 @@
 name: "forge"
-title: "Forge"
-description: "분석부터 검증까지 게이트를 두고 큰 작업을 진행한다. 여러 단계이거나 틀리면 비싼 작업에 쓴다."
+title: "큰 작업 진행"
+description: "기준을 먼저 정하고 설계, 구현, 다른 눈의 검토, 검증까지 큰 작업을 끝낸다. 여러 단계이거나 틀리면 되돌리기 비싼 일을 맡았을 때 쓰고, 한두 곳 고치는 일에는 쓰지 않는다."
 category: "Work and knowledge"
 include_in_prompt: true

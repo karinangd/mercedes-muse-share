@@ -1,5 +1,5 @@
 name: "log_triage"
-title: "Log Triage"
-description: "로그와 증상부터 정리해 원인을 찾는다. 사용자가 왜 안 되는지 물을 때 쓴다."
+title: "안 되는 원인 찾기"
+description: "증상과 로그에서 근거 있는 원인을 찾는다. 「왜 안 돼?」, 「에러 나는데 봐줘」, 로그를 받았을 때 쓴다."
 category: "Work and knowledge"
 include_in_prompt: true

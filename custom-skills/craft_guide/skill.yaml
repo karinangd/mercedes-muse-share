@@ -1,0 +1,5 @@
+name: "craft_guide"
+title: "보고 듣는 결과물 만들기"
+description: "그림, 영상, 음악처럼 보고 듣는 결과물을 실물 참고와 비교하며 여러 번 고쳐 수준을 올린다. 「이 장면 영상으로 만들어줘」, 「더 멋지게 해줘」에 쓰고, 자르기나 색 하나 바꾸기에는 쓰지 않는다."
+category: "Work and knowledge"
+include_in_prompt: true

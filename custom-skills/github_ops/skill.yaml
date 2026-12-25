@@ -1,5 +1,5 @@
 name: "github_ops"
 title: "GitHub 운영"
-description: "GitHub 저장소 확인, 생성, 빈 푸시, 버전 관리, 커밋, PR, 태그를 명시 요청과 순차 조회, 쓰기 뒤 검증으로 진행한다. GitHub 작업을 할 때 쓴다."
+description: "GitHub 저장소의 커밋, 푸시, PR, 태그, 버전을 시킨 범위만 하고 원격을 다시 읽어 확인한다. GitHub에 무엇이든 쓰거나 저장소를 넓게 읽을 때 쓴다."
 category: "Work and knowledge"
 include_in_prompt: true

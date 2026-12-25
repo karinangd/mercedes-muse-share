@@ -1,5 +1,5 @@
 name: "avatar_rules"
-title: "Avatar Rules"
-description: "아바타 이미지와 동작을 일관되게 만든다. 아바타를 만들거나 바꿀 때 쓴다."
+title: "아바타 규칙"
+description: "사람 모습 아바타의 비율, 옷, 구도를 세트 전체에서 같게 만든다. 아바타 그림이나 동작을 만들거나 바꿀 때 쓴다."
 category: "Work and knowledge"
 include_in_prompt: true
