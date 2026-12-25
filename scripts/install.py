@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Install the pack into a Muse home folder.
 
-Fill the {placeholders} first: README.md lists them.
+The first run needs --name, --relationship and --tone. They are kept in
+~/workspace/mercedes-import/profile.json, so an update does not ask again.
 
 python3 scripts/install.py --dry-run   show what would change
 python3 scripts/install.py             back up, then install
 """
 import argparse
 import difflib
+import json
 import re
 import shutil
 import subprocess
@@ -16,7 +18,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLACEHOLDER = re.compile(r"\{(?:assistant_name|relationship|tone|character_proportion)\}")
+FIELDS = {"assistant_name": "--name", "relationship": "--relationship", "tone": "--tone"}
 
 
 def replace_section(old, new, prefix):
@@ -46,29 +48,51 @@ def add_records(old, new):
 parser = argparse.ArgumentParser()
 parser.add_argument("--home", type=Path, default=Path.home())
 parser.add_argument("--dry-run", action="store_true")
+for field, flag in FIELDS.items():
+    parser.add_argument(flag, dest=field)
 args = parser.parse_args()
 home = args.home
 
 if subprocess.run([sys.executable, str(ROOT / "scripts/check.py")]).returncode:
     sys.exit("STOP: check.py failed. Nothing was changed.")
 
-rules = (ROOT / "rules/always-on.md").read_text("utf-8")
-left = sorted({p for f in ROOT.rglob("*.md") if f.parts[-2] in ("rules", "avatar_rules") for p in PLACEHOLDER.findall(f.read_text("utf-8"))})
-if left:
-    sys.exit(f"STOP: fill {', '.join(left)} first. Nothing was changed.")
-section = re.match(r"## (.+ 지침) \(", rules).group(1)
+profile_path = home / "workspace/mercedes-import/profile.json"
+profile = json.loads(profile_path.read_text("utf-8")) if profile_path.is_file() else {}
+profile.update({field: getattr(args, field).strip() for field in FIELDS if getattr(args, field)})
+missing = [flag for field, flag in FIELDS.items() if not profile.get(field)]
+if missing:
+    sys.exit(f"STOP: ask the user and pass {', '.join(missing)}. Nothing was changed.")
+if any(re.search(r"[\n#<>{}()]", profile[field]) for field in FIELDS):
+    sys.exit("STOP: the values must be one line without # < > { } ( ). Nothing was changed.")
+
+
+def filled(source):
+    text = (ROOT / source).read_text("utf-8")
+    for field in FIELDS:
+        text = text.replace("{" + field + "}", profile[field])
+    return text
+
 
 soul, agents = home / "SOUL.md", home / "AGENTS.md"
 for path in (soul, agents):
     if not path.is_file():
         sys.exit(f"STOP: {path} not found. Nothing was changed.")
 
-plan = {}
+# A new name replaces the section installed under the old name instead of adding a second one.
+installed = re.findall(r"^## (.+ 지침) \((?:mercedes|pack) [\d.]+[^)\n]*\)$", soul.read_text("utf-8"), re.M)
+if len(installed) > 1:
+    sys.exit(f"STOP: SOUL.md has {len(installed)} pack sections: {', '.join(installed)}. Ask the user which to remove.")
+section = installed[0] if installed else f"{profile['assistant_name']} 지침"
+
+if not installed and re.search(rf"^## {re.escape(section)}(?= \(|$)", soul.read_text("utf-8"), re.M):
+    sys.exit(f"STOP: SOUL.md already has a '## {section}' section that is not from this pack. Ask the user to rename it.")
+
+plan = {profile_path: (json.dumps(profile, ensure_ascii=False, indent=2) + "\n").encode()}
 for path, source, prefix in (
     (soul, "rules/always-on.md", section),
     (agents, "rules/agents-section.md", "Mercedes import"),
 ):
-    plan[path] = replace_section(path.read_text("utf-8"), (ROOT / source).read_text("utf-8"), prefix).encode()
+    plan[path] = replace_section(path.read_text("utf-8"), filled(source), prefix).encode()
 for name in ("IMPOSSIBLE.md", "DECISIONS.md"):
     path, new = home / "workspace/mercedes-import" / name, (ROOT / "records" / name).read_text("utf-8")
     plan[path] = (add_records(path.read_text("utf-8"), new) if path.is_file() else new).encode()

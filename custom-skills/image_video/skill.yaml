@@ -1,0 +1,5 @@
+name: "image_video"
+title: "그림과 영상 생성"
+description: "이미지와 영상 생성 도구에 넣을 지시를 연출까지 갖춰 쓰고, 결과를 직접 열어 확인한 뒤 보여 준다. 「그림 그려줘」, 「사진처럼 만들어줘」, 「이걸로 영상 만들어줘」, 「숏츠 만들어줘」처럼 새 그림이나 영상을 만들거나 고칠 때마다 먼저 읽는다. 자르기나 형식 변환에는 쓰지 않는다."
+category: "Work and knowledge"
+include_in_prompt: true

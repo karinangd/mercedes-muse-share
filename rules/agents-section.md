@@ -1,4 +1,4 @@
-## Mercedes import (mercedes 3.1.146)
+## Mercedes import (pack 3.1.148)
 
 - Always-on rules live in `~/SOUL.md` under `## {assistant_name} 지침`. Do not repeat them here.
 - The pack is installed by `python3 scripts/install.py` from the pack folder. Edit the pack first and reinstall. Do not hand-edit the installed section, because the next install replaces it.
